@@ -1,0 +1,30 @@
+<?php
+require 'header.php';
+require 'functions.php';
+
+$message = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    try {
+        uploadPortfolioFile($_FILES['portfolio']);
+        $message = "File uploaded successfully!";
+    } catch (Exception $e) {
+        $message = "Upload Error: " . $e->getMessage();
+    }
+}
+?>
+
+<h2>Upload Portfolio</h2>
+
+<form method="post" enctype="multipart/form-data">
+    Select file:
+    <input type="file" name="portfolio" required>
+    <br><br>
+    <button type="submit">Upload</button>
+</form>
+
+<p><?= $message ?></p>
+
+<?php
+require 'footer.php';
+?>
